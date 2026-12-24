@@ -1,0 +1,64 @@
+// ============================================================================
+// Profile
+//
+// A wide cover, an avatar that overlaps it, then the stat row — the shape both
+// lineages share. The cover image itself needs a profile-cover extension;
+// without one this degrades to a flat band in the accent colour, which is what
+// core already gives us.
+// ============================================================================
+
+.UserPage .Hero.UserHero {
+  padding: 0;
+  border-radius: var(--cs-radius);
+}
+
+// No overflow: hidden on the hero: it clipped the controls dropdown (MissGamerz).
+// The hero's own background (a cover image too) already follows its rounded
+// corners; the darkening layer core draws inside it takes them from the hero.
+.UserPage .Hero.UserHero > .darkenBackground {
+  border-radius: inherit;
+}
+
+// Avatar beside the name. Any row another extension adds to the card (Social
+// Groups' groups and primary-group picker) goes under the name, in the same
+// column, so a sparse card and a tall one keep the avatar in the same place.
+.UserPage .UserCard-profile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 16px;
+  padding: 16px;
+
+  > :not(.UserCard-avatar) {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  @media @phone {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+
+    > :not(.UserCard-avatar) {
+      grid-column: 1;
+    }
+
+    > .UserCard-avatar {
+      margin: 0;
+    }
+  }
+}
+
+.UserPage .UserCard-identity h2 {
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.UserPage .UserCard-badges {
+  margin-top: 6px;
+}
+
+.UserPage .Avatar--big {
+  border: 4px solid var(--cs-surface);
+  border-radius: 50%;
+}
